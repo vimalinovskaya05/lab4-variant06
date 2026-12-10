@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int f, r;
+    cout << "Введите число этажей f (2..9): ";
+    cin >> f;
+    if (f < 2 || f > 9) {
+        cout << "Ошибка ввода" << endl;
+        return 0;
+    }
+
+    cout << "Введите число комнат на этаже r (2..10): ";
+    cin >> r;
+    if (r < 2 || r > 10) {
+        cout << "Ошибка ввода" << endl;
+        return 0;
+    }
+
+    int freeRooms = 0;
+
+    // вложенные for для плана
+    for (int i = 1; i <= f; i++) {
+        for (int j = 1; j <= r; j++) {
+            if ((i + j) % 4 == 0) {
+                cout << 'X';
+            } else {
+                cout << '.';
+                freeRooms++;
+            }
+        }
+        cout << endl;
+    }
+
+    int total = f * r;
+    double percent = (double)freeRooms / total * 100.0;
+
+    cout << "Свободных комнат (точек): " << freeRooms << endl;
+    cout << "Процент свободных: " << percent << "%" << endl;
+
+    return 0;
+}
