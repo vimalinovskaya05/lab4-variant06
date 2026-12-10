@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Введите количество гостей n (1..20): ";
+    cin >> n;
+
+    // проверка диапазона
+    if (n < 1 || n > 20) {
+        cout << "Ошибка ввода" << endl;
+        return 0;
+    }
+
+    long long revenue = 0;      // общая выручка
+    int longStay = 0;           // гостей с >= 5 ночей
+    int bestGuest = 0;          // номер гостя с самой длинной поездкой
+    int bestNights = -1;        // для выбора первого максимума
+
+    // основной перебор — через for
+    for (int i = 1; i <= n; i++) {
+        int nights;
+        cout << "Гость " << i << ", введите число ночей (1..30): ";
+        cin >> nights;
+
+        // проверка диапазона ночей
+        if (nights < 1 || nights > 30) {
+            cout << "Ошибка ввода" << endl;
+            return 0;
+        }
+
+        // расчёт стоимости: первые 4 ночи по 80, с 5-й — по 60
+        long long cost = 0;
+        if (nights <= 4) {
+            cost = (long long)nights * 80;
+        } else {
+            cost = 4LL * 80 + (long long)(nights - 4) * 60;
+        }
+
+        cout << "Стоимость проживания гостя " << i << ": " << cost << endl;
+
+        revenue += cost;
+
+        if (nights >= 5) {
+            longStay++;
+        }
+
+        // первый максимум: заменяем только при строго большем
+        if (nights > bestNights) {
+            bestNights = nights;
+            bestGuest = i;
+        }
+    }
+
+    cout << "----- ИТОГИ -----" << endl;
+    cout << "Выручка: " << revenue << endl;
+    cout << "Гостей с проживанием >= 5 ночей: " << longStay << endl;
+    cout << "Гость с самой длинной поездкой: " << bestGuest
+         << " (" << bestNights << " ночей)" << endl;
+
+    return 0;
+}
