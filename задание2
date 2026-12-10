@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x;
+
+    int prev = 0;            // предыдущий корректный номер
+    int curLen = 0;          // длина текущей серии
+    int bestLen = 0;         // длина лучшей серии
+    int bestRoom = 0;        // номер лучшей серии
+
+    cout << "Вводите номера комнат (1..50), 0 — завершение:" << endl;
+    cin >> x;
+
+    // основной перебор — через while
+    while (x != 0) {
+        // некорректные номера игнорируем
+        if (x < 1 || x > 50) {
+            cout << "Некорректный номер, игнорируется" << endl;
+            cin >> x;
+            continue;
+        }
+
+        if (curLen > 0 && x == prev) {
+            // продолжаем серию
+            curLen++;
+        } else {
+            // начинаем новую серию
+            curLen = 1;
+        }
+
+        // первая максимальная серия: заменяем только при строго большем
+        if (curLen > bestLen) {
+            bestLen = curLen;
+            bestRoom = x;
+        }
+
+        prev = x;
+        cin >> x;
+    }
+
+    cout << "Длина самой длинной серии: " << bestLen << endl;
+    cout << "Номер комнаты: " << bestRoom << endl;
+
+    return 0;
+}
