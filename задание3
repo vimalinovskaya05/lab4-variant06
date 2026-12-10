@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int d, k;
+
+    // повторяем ввод, пока условия не выполняются одновременно
+    do {
+        cout << "Введите день заселения d (1..30) и срок k (1..7): ";
+        cin >> d >> k;
+
+        bool ok = (d >= 1 && d <= 30) &&
+                  (k >= 1 && k <= 7) &&
+                  (d + k - 1 <= 30);
+
+        if (!ok) {
+            cout << "Некорректные данные, повторите ввод" << endl;
+        } else {
+            break;
+        }
+    } while (true);
+
+    // расчёт стоимости с помощью цикла
+    long long total = 0;
+    for (int day = d; day <= d + k - 1; day++) {
+        if (day % 7 == 0) {
+            total += 90;
+        } else {
+            total += 70;
+        }
+    }
+
+    int lastDay = d + k - 1;
+
+    cout << "Стоимость проживания: " << total << endl;
+    cout << "Дата последнего дня: " << lastDay << endl;
+
+    return 0;
+}
